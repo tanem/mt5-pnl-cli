@@ -3,7 +3,7 @@ module github.com/tanem/mt5-pnl-cli
 go 1.26.0
 
 require (
-	filippo.io/age v1.3.2
+	filippo.io/age v1.4.0
 	github.com/zalando/go-keyring v0.2.8
 	golang.org/x/term v0.48.0
 )
