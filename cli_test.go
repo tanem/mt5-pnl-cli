@@ -490,6 +490,15 @@ func TestHelpCommand(t *testing.T) {
 	}
 }
 
+func TestHelpListsEveryByValue(t *testing.T) {
+	for _, args := range [][]string{{"--help"}, {"pnl", "--help"}} {
+		out, _, code := runCLI(t, "", args...)
+		if code != 0 || !strings.Contains(out, "--by day|week|month|symbol|magic") {
+			t.Errorf("%v: exit %d; help should list every --by value:\n%s", args, code, out)
+		}
+	}
+}
+
 func TestPnLHelpShowsExamples(t *testing.T) {
 	out, _, code := runCLI(t, "", "pnl", "-h")
 	if code != 0 || !strings.Contains(out, "Examples:") {
