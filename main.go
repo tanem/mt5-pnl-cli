@@ -47,7 +47,7 @@ func usage(w io.Writer) {
 
 Usage:
   mt5-pnl-cli pnl [--last 30d | --from YYYY-MM-DD [--to YYYY-MM-DD]]
-                  [--by day|week|month] [--accounts "A,B"]
+                  [--by `+byValues+`] [--accounts "A,B"]
                   [--format table|json|csv] [--snapshot PATH] [--stale-after 2h]
   mt5-pnl-cli accounts [--format table|json|csv] [--snapshot PATH] [--stale-after 2h]
   mt5-pnl-cli set-passphrase

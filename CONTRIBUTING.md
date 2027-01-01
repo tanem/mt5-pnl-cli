@@ -6,7 +6,7 @@ welcome.
 ## One-time setup
 
 ```bash
-# Go 1.25+ (go.mod sets the floor; the toolchain auto-downloads if needed)
+# Go 1.26+ (go.mod sets the floor; the toolchain auto-downloads if needed)
 pre-commit install                   # enable the gitleaks secret-scan hook
 ```
 

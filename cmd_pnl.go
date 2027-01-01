@@ -12,6 +12,9 @@ import (
 	"github.com/tanem/mt5-pnl-cli/internal/render"
 )
 
+// byValues is the --by list shown in both the top-level and pnl help.
+const byValues = "day|week|month|symbol|magic"
+
 const pnlHelp = `Usage: mt5-pnl-cli pnl [flags]
 
 Show P&L over a date range, grouped per period and account.
@@ -20,7 +23,7 @@ Flags:
   --last Nd|Nw|Nm|Ny         relative range ending today (default 30d)
   --from YYYY-MM-DD           start date (UTC)
   --to YYYY-MM-DD             end date (UTC); defaults to today
-  --by day|week|month|symbol|magic
+  --by ` + byValues + `
                               grouping (default week; weeks start Monday).
                               symbol/magic aggregate across accounts.
   --accounts "A,B"            filter by account label (default: all)
