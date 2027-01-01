@@ -20,6 +20,11 @@ golangci-lint run                    # same config as CI (.golangci.yml)
 pre-commit run --all-files           # run the gitleaks hook manually
 ```
 
+Before opening a PR that changes Go code or `go.mod`, also follow
+[`verify-mt5-pnl-cli`](.claude/skills/verify-mt5-pnl-cli/SKILL.md). It runs the
+built program on an invented snapshot, without touching your keychain, and
+lists the evidence a PR needs.
+
 ## Golden files
 
 Table output is asserted byte-for-byte against
@@ -39,7 +44,8 @@ CRLF-convert them — don't remove that rule.
 
 Before tagging a release, exercise the working tree against a real
 exporter snapshot — this walks the same age → gzip → JSON path a
-consumer uses:
+consumer uses. This is the maintainer's manual step before a release, and the
+only one that uses the real keychain; for a PR, use the skill above.
 
 ```bash
 go build -o mt5-pnl-cli .
