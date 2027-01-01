@@ -33,10 +33,12 @@ Out of scope:
 - **GitHub Actions are pinned to commit SHAs** (not mutable tags), so a
   compromised or retagged action cannot inject code into CI.
   [Renovate](https://docs.renovatebot.com/) keeps the pins current via
-  `helpers:pinGitHubActionDigests`.
+  `helpers:pinGitHubActionDigests`, set in the shared
+  [renovate-config](https://github.com/tanem/renovate-config).
 - Dependency update PRs (Renovate) must pass the full CI matrix
   (ubuntu/macos/windows) before auto-merging; majors require manual
-  review. See [`renovate.json`](renovate.json).
+  review. See [`renovate.json`](renovate.json) and the shared config it
+  extends.
 - **Release binaries are static** (`CGO_ENABLED=0`), built in CI by
   GoReleaser from the tagged commit, and published with a
   `checksums.txt` for verification.
